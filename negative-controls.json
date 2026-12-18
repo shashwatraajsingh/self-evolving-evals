@@ -1,0 +1,42 @@
+[
+  {
+    "mutation": "ignore conflicting duplicate",
+    "test": "test_A01_duplicate_child_before_parent",
+    "caught": true
+  },
+  {
+    "mutation": "let late score overwrite newer score",
+    "test": "test_A02_late_support_correction",
+    "caught": true
+  },
+  {
+    "mutation": "allow gold-dependent live evals",
+    "test": "test_A03_live_check_requires_current_preview",
+    "caught": true
+  },
+  {
+    "mutation": "allow draft and unsourced golden rows",
+    "test": "test_A05_traced_answer_cannot_self_approve",
+    "caught": true
+  },
+  {
+    "mutation": "expose expected output via metadata",
+    "test": "test_A06_runner_has_no_reference_labels",
+    "caught": true
+  },
+  {
+    "mutation": "treat missing scoring policy as pass",
+    "test": "test_A08_ci_verdicts_and_weight_floors",
+    "caught": true
+  },
+  {
+    "mutation": "allow gold access for a runner",
+    "test": "test_A11_project_scope_and_least_privilege",
+    "caught": true
+  },
+  {
+    "mutation": "treat merge as deployment",
+    "test": "test_A13_outcome_after_deployment_only",
+    "caught": true
+  }
+]

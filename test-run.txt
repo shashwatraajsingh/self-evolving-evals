@@ -1,0 +1,32 @@
+Python 3.12.16
+test_A01_duplicate_child_before_parent (__main__.Checks.test_A01_duplicate_child_before_parent)
+Support telemetry retries; late parent links, identical repeats don't duplicate. ... ok
+test_A02_late_support_correction (__main__.Checks.test_A02_late_support_correction)
+Late corrected answer wins even if old scoring jobs finish last. ... ok
+test_A03_live_check_requires_current_preview (__main__.Checks.test_A03_live_check_requires_current_preview)
+Live policy checker cannot depend on gold; editing invalidates approval. ... ok
+test_A04_pause_quota_backfill_and_stable_sampling (__main__.Checks.test_A04_pause_quota_backfill_and_stable_sampling)
+Backfill preview consumes no quota; retries don't double count. ... ok
+test_A05_traced_answer_cannot_self_approve (__main__.Checks.test_A05_traced_answer_cannot_self_approve)
+Historical incorrect promise remains evidence, not the expected outcome. ... ok
+test_A06_runner_has_no_reference_labels (__main__.Checks.test_A06_runner_has_no_reference_labels)
+Block leakage via direct fields and injected metadata. ... ok
+test_A07_worker_retry_timeout_and_cancellation (__main__.Checks.test_A07_worker_retry_timeout_and_cancellation)
+A stopped batch keeps accepted rows and rejects conflicting submissions. ... ok
+test_A08_ci_verdicts_and_weight_floors (__main__.Checks.test_A08_ci_verdicts_and_weight_floors)
+No zero-exit loophole; per-evaluator floor can block a high average. ... ok
+test_A09_paired_refund_policy_no_real_side_effects (__main__.Checks.test_A09_paired_refund_policy_no_real_side_effects)
+Run deliberately faulty and fixed variants on identical frozen cases. ... ok
+test_A10_refresh_requires_promotion_and_preserves_history (__main__.Checks.test_A10_refresh_requires_promotion_and_preserves_history)
+Traffic refresh proposes a new revision; past run keeps original hash. ... ok
+test_A11_project_scope_and_least_privilege (__main__.Checks.test_A11_project_scope_and_least_privilege)
+Two customers reuse a trace ID; runner cannot read gold or publish. ... ok
+test_A12_entrypoints_share_verdict_when_comparable (__main__.Checks.test_A12_entrypoints_share_verdict_when_comparable)
+Real local CLI subprocess; SDK/CI/MCP calls are simulated adapters. ... ok
+test_A13_outcome_after_deployment_only (__main__.Checks.test_A13_outcome_after_deployment_only)
+Merge is not rollout; sparse or mismatched traffic never proves a fix. ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.135s
+
+OK

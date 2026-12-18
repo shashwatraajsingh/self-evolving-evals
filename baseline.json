@@ -1,0 +1,1 @@
+{"passed": 5, "rows": {"boundary-29": true, "boundary-30": true, "boundary-31": false, "missing-policy": true, "outside-60": false, "pending-receipt": true, "settled-receipt": true}, "variant": "baseline", "verdict": "FAIL"}

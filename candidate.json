@@ -1,0 +1,1 @@
+{"passed": 7, "rows": {"boundary-29": true, "boundary-30": true, "boundary-31": true, "missing-policy": true, "outside-60": true, "pending-receipt": true, "settled-receipt": true}, "variant": "candidate", "verdict": "PASS"}
