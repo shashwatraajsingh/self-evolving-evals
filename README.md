@@ -2,6 +2,8 @@
 
 An offline, standard-library Python harness for the experiments described in *Self-evolving evals without moving the goalposts*. All policy examples, tool responses and traces are synthetic. This is not Agnost AI code or a reproduction of its hosted service.
 
+See the [low-level design](docs/low-level-design.md) for the runnable paths, state, and scoring rules.
+
 ## Reproduce
 
 Run from the repository root with Python 3.12 (the original run used 3.12.16). No packages, API keys or network access are needed.
