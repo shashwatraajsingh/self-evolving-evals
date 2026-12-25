@@ -4,6 +4,27 @@ An offline, standard-library Python harness for the experiments described in *Se
 
 See the [low-level design](docs/low-level-design.md) for the runnable paths, state, and scoring rules.
 
+## Interactive playground
+
+The lab executes the repository's Python primitives in a browser worker, using a pinned Pyodide runtime. Change the synthetic inputs, review a regression case, freeze a dataset, compare the two variants and download the evidence. A second experiment executes the stale-worker mutation with selectable delivery ordering and assertion timing.
+
+To run the playground locally:
+
+```sh
+python3 scripts/prepare_runtime.py
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000/playground/. The first command downloads and verifies the pinned runtime; subsequent browser execution is same-origin and uses no model or paid API. The original seven fixtures remain unchanged. Additional cases are synthetic public regressions, not a held-out benchmark.
+
+For the existing Azure static portfolio, stage a copy without modifying the live site:
+
+```sh
+python3 scripts/build_azure.py /path/to/existing-portfolio /path/to/new-deployment
+```
+
+Deploy the prepared directory using the existing Static Web App's authorized deployment mechanism. The script preserves the original replay and grounded demo, adds the playground at `/evals/playground/`, and limits the WebAssembly CSP exception to the playground. See [the plan and acceptance criteria](docs/playground-plan.md).
+
 ## Reproduce
 
 Run from the repository root with Python 3.12 (the original run used 3.12.16). No packages, API keys or network access are needed.

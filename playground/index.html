@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Run a real synthetic agent evaluation in your browser. Create regressions, compare versions and test result freshness.">
+<title>Self-Evolving Evals · Interactive Lab</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<header class="mast"><a href="../" class="brand">SE<span> / </span>EVALS<span> / </span>LAB</a><a href="https://github.com/shashwatraajsingh/self-evolving-evals">Source ↗</a></header>
+<section class="hero">
+<div class="kicker"><span class="dot"></span> INTERACTIVE ENGINEERING LAB <span>  /  01</span></div>
+<h1>Break an agent.<br><span>Prove the fix.</span></h1>
+<p>Reproduce a wrong refund answer, review it into a regression test, and run two versions against the same frozen cases. Or see why a stale result can hide a failure.</p>
+<div class="status" role="status" id="runtime">Loading Python runtime… <small>First load downloads the pinned runtime. No API key.</small></div>
+</section>
+<nav class="tabs" aria-label="Experiments">
+<button id="refund-tab" aria-pressed="true">01 · Regression pipeline</button>
+<button id="race-tab" aria-pressed="false">02 · Stale-worker race</button>
+</nav>
+<div id="error" role="alert" hidden></div>
+<section id="refund-lab">
+<section class="panel">
+<div class="panel-heading"><span class="step">01</span><div><h2>Reproduce a failure</h2><p>Change the synthetic policy and order, then run the real baseline and corrected agent.</p></div></div>
+<form id="observe-form">
+<div class="fields"><label>Days since purchase<input id="day" type="number" min="0" max="365" value="31" required></label><label>Refund window (days)<input id="window" type="number" min="1" max="365" value="30" required></label><label>Receipt status<select id="receipt"><option value="">None</option><option value="pending">Pending</option><option value="settled">Settled</option></select></label></div>
+<label class="check"><input id="missing" type="checkbox"> Policy missing (tool returned no policy)</label>
+<button class="primary" type="submit" disabled data-runtime>Run both agents →</button>
+</form>
+<div class="evidence" id="observation" hidden>
+<p class="micro" id="source"></p><div class="two" id="observed-outputs"></div>
+</div>
+</section>
+<section class="panel">
+<div class="panel-heading"><span class="step">02</span><div><h2>Review the expected result</h2><p>Do not use the agent's answer as ground truth. Read the policy evidence and choose the label.</p></div></div>
+<form id="review-form">
+<fieldset id="review-fields" disabled>
+<div class="fields"><label>Expected decision<select id="decision"><option value="">Select one</option><option>eligible</option><option>ineligible</option><option>unknown</option></select></label><label>Expected policy window<input id="gold-window" type="number" min="1" max="365" placeholder="Blank means unknown"></label><label>Refund already settled<select id="gold-refunded"><option value="false">No</option><option value="true">Yes</option></select></label></div>
+<button class="primary" type="submit">Approve regression case →</button>
+</fieldset>
+</form>
+<p id="review-status" class="notice" role="status">Run step 1 first. A draft cannot enter the regression dataset.</p>
+</section>
+<section class="panel">
+<div class="panel-heading"><span class="step">03</span><div><h2>Run a frozen dataset</h2><p>Both versions receive identical inputs; the evaluator compares their outputs against reviewed labels.</p></div></div>
+<div class="actions"><button id="run" class="primary" data-runtime disabled>Execute paired evaluation →</button><button id="original" data-runtime disabled>Run original 7 cases</button></div>
+<p id="snapshot" class="micro">No run yet.</p>
+<div id="results" hidden><div id="scorecards" class="two"></div><div class="tablewrap"><table><thead><tr><th>Case</th><th>Expected</th><th>Baseline</th><th>Candidate</th></tr></thead><tbody id="result-rows"></tbody></table></div><button id="export">Download run JSON ↓</button></div>
+</section>
+</section>
+<section id="race-lab" hidden>
+<section class="panel">
+<div class="panel-heading"><span class="step">01</span><div><h2>Change the delivery order</h2><p>Old workers don't always finish first. Choose when the late result and duplicate arrive, then select when the test observes the state.</p></div></div>
+<form id="race-form">
+<div class="fields race-fields"><label>Arrival order<select id="arrival"><option value="late">New score → old score → duplicate</option><option value="early">Old score → new score → duplicate</option><option value="no-duplicate">New score → old score (no duplicate)</option></select></label><label>Assertion timing<select id="assertion"><option value="final">Only after the full sequence</option><option value="immediate">Immediately after the stale score</option></select></label></div>
+<button type="submit" class="primary" disabled data-runtime>Execute schedule →</button>
+</form>
+<div id="race-results" hidden><div class="two" id="race-cards"></div><div class="tablewrap"><table><thead><tr><th>Event</th><th>Broken freshness</th><th>Correct freshness</th></tr></thead><tbody id="race-rows"></tbody></table></div><p id="race-note" class="notice"></p><button id="race-export">Download race JSON ↓</button></div>
+</section>
+</section>
+<section class="footnote"><strong>What this proves, and what it doesn't.</strong><p>These are real executions of the repository's deterministic Python primitives on synthetic cases, not a live LLM evaluation platform. Public regression fixtures are not a held-out benchmark. Model quality, production reliability and vendor parity are not measured. Python runs locally in this browser. A pinned runtime is served alongside this page; no case data is sent to an API.</p></section>
+<footer>Built by Shashwat Singh <a href="https://github.com/shashwatraajsingh/self-evolving-evals/blob/main/docs/low-level-design.md">Read the design ↗</a></footer>
+</main>
+</body></html>
