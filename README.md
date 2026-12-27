@@ -6,6 +6,8 @@ See the [low-level design](docs/low-level-design.md) for the runnable paths, sta
 
 ## Interactive playground
 
+[Try the live playground on Azure](https://victorious-sea-0e2a05300.6.azurestaticapps.net/evals/playground/). The hosted lab runs deterministic Python in your browser, with no API key.
+
 The lab executes the repository's Python primitives in a browser worker, using a pinned Pyodide runtime. Change the synthetic inputs, review a regression case, freeze a dataset, compare the two variants and download the evidence. A second experiment executes the stale-worker mutation with selectable delivery ordering and assertion timing.
 
 To run the playground locally:
