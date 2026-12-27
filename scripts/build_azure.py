@@ -33,10 +33,12 @@ def build(source, destination, runtime_source=None):
         replay.write_text(text)
     config = destination / "staticwebapp.config.json"
     settings = json.loads(config.read_text())
-    paths = {"/evals/playground", "/evals/playground/", "/evals/playground/*"}
+    # Azure normalizes directory routes and rejects slash/no-slash pairs.
+    # Auto normalizes folder URLs; an exact index rule also matches the folder.
+    paths = {"/evals/playground", "/evals/playground/", "/evals/playground/index.html", "/evals/playground/*", "/grounded", "/grounded/", "/evals", "/evals/"}
+    settings["trailingSlash"] = "auto"
     settings["routes"] = [
-        {"route": "/evals/playground", "redirect": "/evals/playground/", "statusCode": 301},
-        {"route": "/evals/playground/", "rewrite": "/evals/playground/index.html", "headers": {"Content-Security-Policy": CSP}},
+        {"route": "/evals/playground/index.html", "headers": {"Content-Security-Policy": CSP}},
         {"route": "/evals/playground/*", "headers": {"Content-Security-Policy": CSP}},
         *[route for route in settings.get("routes", []) if route.get("route") not in paths],
     ]
